@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>2027 - My Fav Person</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-green: #0d3b26;
+--bg-green-dark: #072417;
+--paper-bg: #f6e7cb;
+--paper-shadow: rgba(0, 0, 0, 0.35);
+--crimson: #8f1d24;
+--crimson-dark: #681217;
+--gold: #f0c66c;
+--text-dark: #2c1e16;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+
+body {
+background: #06140d;
+color: var(--text-dark);
+font-family: 'Alexandria', sans-serif;
+display: flex;
+justify-content: center;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* حاوية الموبايل الرئيسية */
+.phone-frame {
+position: relative;
+width: 100%;
+max-width: 430px;
+min-height: 100vh;
+background: radial-gradient(circle at top, #155438 0%, var(--bg-green) 55%, var(--bg-green-dark) 100%);
+overflow: hidden;
+box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+}
+
+/* تساقط الثلج */
+.snow-layer {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 50;
+overflow: hidden;
+}
+
+.snowflake {
+position: absolute;
+top: -20px;
+color: rgba(255, 255, 255, 0.85);
+user-select: none;
+animation: fall linear infinite;
+text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fall {
+0% {
+transform: translateY(-20px) translateX(0) rotate(0deg);
+opacity: 0.9;
+}
+50% {
+transform: translateY(50vh) translateX(18px) rotate(180deg);
+}
+100% {
+transform: translateY(105vh) translateX(-14px) rotate(360deg);
+opacity: 0.25;
+}
+}
+
+/* شريط الزينة العلوي */
+.top-garland {
+position: sticky;
+top: 0;
+z-index: 30;
+display: flex;
+justify-content: space-around;
+align-items: center;
+padding: 8px 10px;
+background: rgba(8, 34, 21, 0.72);
+backdrop-filter: blur(6px);
+border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+font-size: 20px;
+}
+
+/* زر الموسيقى العائم */
+.music-fab {
+position: fixed;
+bottom: 20px;
+left: max(18px, calc(50% - 195px));
+z-index: 45;
+background: var(--paper-bg);
+border: 2px solid #e3cfa9;
+border-radius: 18px;
+padding: 8px 14px;
+display: flex;
+align-items: center;
+gap: 8px;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+cursor: pointer;
+transition: transform 0.2s ease;
+}
+
+.music-fab:active {
+transform: scale(0.95);
+}
+
+.eq-bars {
+display: flex;
+align-items: flex-end;
+gap: 2.5px;
+height: 16px;
+}
+
+.eq-bars span {
+width: 3px;
+height: 6px;
+background: var(--crimson);
+border-radius: 2px;
+transition: height 0.2s;
+}
+
+.music-fab.playing .eq-bars span {
+animation: eq 0.7s ease-in-out infinite;
+}
+.music-fab.playing .eq-bars span:nth-child(2) { animation-delay: 0.15s; height: 14px; }
+.music-fab.playing .eq-bars span:nth-child(3) { animation-delay: 0.3s; height: 10px; }
+.music-fab.playing .eq-bars span:nth-child(4) { animation-delay: 0.45s; height: 15px; }
+
+@keyframes eq {
+0%, 100% { height: 4px; }
+50% { height: 16px; }
+}
+
+/* الشاشات */
+.screen {
+display: none;
+padding: 18px 18px 90px;
+animation: fadeIn 0.45s ease;
+}
+
+.screen.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(12px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* كارت الورق الكريمي مع طبقة ثلج علوية */
+.cream-card {
+position: relative;
+background: linear-gradient(180deg, #faf0dc 0%, var(--paper-bg) 100%);
+border-radius: 22px;
+padding: 28px 20px 24px;
+box-shadow: 0 14px 32px var(--paper-shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.snow-cap {
+position: relative;
+background: #ffffff;
+height: 14px;
+border-radius: 10px 10px 18px 18px;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+margin-bottom: -8px;
+z-index: 2;
+}
+
+.snow-cap::after {
+content: "❄";
+position: absolute;
+left: 14px;
+top: -2px;
+font-size: 13px;
+color: #9ecae1;
+}
+
+/* شاشة القفل */
+.lock-card {
+margin-top: 12px;
+text-align: center;
+}
+
+.year-badge {
+font-family: 'Caveat', cursive;
+font-size: 38px;
+color: var(--crimson);
+letter-spacing: 2px;
+margin-bottom: 6px;
+}
+
+.heart-badge {
+width: 120px;
+height: 120px;
+margin: 8px auto 14px;
+border-radius: 50%;
+background: linear-gradient(145deg, #fffdf9, #f3dec0);
+border: 6px solid var(--crimson);
+box-shadow: 0 0 0 4px var(--gold), 0 10px 24px rgba(0, 0, 0, 0.22);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 52px;
+}
+
+.script-title {
+font-family: 'Caveat', cursive;
+font-size: 36px;
+color: var(--crimson);
+line-height: 1.1;
+}
+
+.sub-arabic {
+font-size: 13px;
+color: #6b4c3b;
+margin: 6px 0 18px;
+}
+
+.pass-input {
+width: 100%;
+padding: 13px 16px;
+border-radius: 14px;
+border: 2px solid #dec7a1;
+background: #fffdf9;
+font-size: 20px;
+text-align: center;
+letter-spacing: 6px;
+color: var(--crimson-dark);
+font-weight: 700;
+outline: none;
+margin-bottom: 12px;
+}
+
+.pass-input:focus {
+border-color: var(--crimson);
+}
+
+.btn-crimson {
+width: 100%;
+padding: 14px;
+border: none;
+border-radius: 14px;
+background: linear-gradient(180deg, #a8242c 0%, var(--crimson-dark) 100%);
+color: #fff;
+font-family: 'Alexandria', sans-serif;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+box-shadow: 0 6px 16px rgba(104, 18, 23, 0.4);
+transition: transform 0.15s ease;
+}
+
+.btn-crimson:active {
+transform: scale(0.98);
+}
+
+.error-msg {
+color: var(--crimson-dark);
+font-size: 12.5px;
+margin-top: 10px;
+min-height: 18px;
+}
+
+/* شاشة الرسالة */
+.letter-text {
+font-size: 14.5px;
+line-height: 1.95;
+color: var(--text-dark);
+margin-top: 14px;
+text-align: right;
+}
+
+.letter-text p {
+margin-bottom: 14px;
+}
+
+.next-btn-wrap {
+margin-top: 22px;
+text-align: center;
+}
+
+.btn-next {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: var(--crimson);
+color: #fff;
+border: none;
+padding: 11px 26px;
+border-radius: 999px;
+font-family: 'Alexandria', sans-serif;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* شاشة الشجرة والذكريات */
+.section-header {
+text-align: center;
+color: #fff;
+margin-bottom: 14px;
+}
+
+.section-header h2 {
+font-size: 24px;
+font-weight: 700;
+text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.section-header p {
+font-size: 12.5px;
+color: #d9efe3;
+margin-top: 4px;
+}
+
+.tree-stage {
+position: relative;
+width: 250px;
+height: 290px;
+margin: 6px auto 16px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-end;
+}
+
+.tree-layer {
+width: 0;
+height: 0;
+border-left: solid transparent;
+border-right: solid transparent;
+border-bottom: solid #1b7a43;
+filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28));
+position: relative;
+}
+
+.tree-top {
+border-left-width: 55px;
+border-right-width: 55px;
+border-bottom-width: 75px;
+margin-bottom: -24px;
+z-index: 3;
+}
+
+.tree-mid {
+border-left-width: 82px;
+border-right-width: 82px;
+border-bottom-width: 95px;
+border-bottom-color: #166637;
+margin-bottom: -28px;
+z-index: 2;
+}
+
+.tree-bot {
+border-left-width: 110px;
+border-right-width: 110px;
+border-bottom-width: 110px;
+border-bottom-color: #12542d;
+z-index: 1;
+}
+
+.santa-hat {
+position: absolute;
+top: -12px;
+font-size: 32px;
+z-index: 5;
+transform: rotate(-12deg);
+}
+
+.tree-pot {
+width: 84px;
+height: 36px;
+background: linear-gradient(90deg, #b8252e, #84141b);
+border-radius: 0 0 16px 16px;
+border-top: 5px solid var(--gold);
+margin-top: -2px;
+box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+.placed-ornament {
+position: absolute;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background: #fffdf9;
+border: 3px solid var(--gold);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 20px;
+z-index: 6;
+cursor: pointer;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+animation: popIn 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes popIn {
+from { transform: scale(0); }
+to { transform: scale(1); }
+}
+
+/* صندوق الهدايا */
+.gift-box {
+background: linear-gradient(180deg, #c92a35 0%, #8f161e 100%);
+border-radius: 18px;
+padding: 14px;
+border: 2px solid var(--gold);
+box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+position: relative;
+}
+
+.gift-ribbon-h {
+position: absolute;
+top: 50%;
+left: 0;
+right: 0;
+height: 10px;
+background: var(--gold);
+transform: translateY(-50%);
+opacity: 0.35;
+pointer-events: none;
+}
+
+.ornaments-row {
+position: relative;
+z-index: 2;
+display: flex;
+justify-content: space-around;
+gap: 8px;
+}
+
+.ornament-item {
+width: 62px;
+height: 62px;
+border-radius: 14px;
+background: #fff7e6;
+border: 2px solid var(--gold);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 28px;
+cursor: pointer;
+transition: transform 0.2s, opacity 0.25s;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.ornament-item.used {
+opacity: 0.32;
+transform: scale(0.92);
+}
+
+/* نافذة عرض ذكرى الزينة */
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.72);
+z-index: 70;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+
+.modal-backdrop.open {
+display: flex;
+}
+
+.polaroid-modal {
+background: #fffdf9;
+padding: 20px 18px;
+border-radius: 16px;
+max-width: 320px;
+width: 100%;
+text-align: center;
+box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+animation: fadeIn 0.25s ease;
+}
+
+.modal-icon {
+font-size: 52px;
+margin-bottom: 12px;
+}
+
+.polaroid-caption {
+font-size: 14.5px;
+color: var(--text-dark);
+margin-bottom: 16px;
+line-height: 1.7;
+}
+
+/* بطاقات الذكريات النصية */
+.album-list {
+display: flex;
+flex-direction: column;
+gap: 18px;
+margin-top: 22px;
+}
+
+.polaroid-card {
+background: #fffdf9;
+padding: 18px 16px;
+border-radius: 14px;
+box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+transform: rotate(-1.2deg);
+text-align: center;
+}
+
+.polaroid-card:nth-child(even) {
+transform: rotate(1.2deg);
+}
+
+.polaroid-card .card-emoji {
+font-size: 30px;
+margin-bottom: 8px;
+}
+
+.polaroid-card .cap {
+font-size: 14px;
+font-weight: 600;
+color: #3b281e;
+line-height: 1.6;
+}
+
+/* خانة ذكرياتنا بالصور */
+.our-memories-section {
+margin-top: 30px;
+}
+
+.our-memories-section h3 {
+text-align: center;
+color: #fff;
+font-size: 22px;
+margin-bottom: 16px;
+}
+
+.memories-photos-list {
+display: flex;
+flex-direction: column;
+gap: 18px;
+}
+
+.memory-photo-card {
+background: #fffdf9;
+padding: 12px 12px 16px;
+border-radius: 14px;
+box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+transform: rotate(-1.2deg);
+text-align: center;
+}
+
+.memory-photo-card:nth-child(even) {
+transform: rotate(1.2deg);
+}
+
+.memory-photo-card img {
+width: 100%;
+height: 210px;
+object-fit: cover;
+object-position: center 20%;
+border-radius: 10px;
+display: block;
+margin-bottom: 10px;
+background: #f3e4c8;
+}
+
+.memory-photo-card .photo-cap {
+font-size: 13.5px;
+font-weight: 600;
+color: #3b281e;
+line-height: 1.6;
+}
+
+/* عداد الوقت والتواريخ والبطاقات */
+.counter-box {
+margin-top: 32px;
+text-align: center;
+color: #fff;
+}
+
+.counter-box h3 {
+font-size: 24px;
+margin-bottom: 14px;
+}
+
+.wooden-board {
+background: linear-gradient(180deg, #a86b38 0%, #7d4a21 100%);
+border: 3px solid #d49a62;
+border-radius: 18px;
+padding: 16px 10px;
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 8px;
+box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+.time-cell {
+background: rgba(255, 248, 231, 0.94);
+color: var(--crimson-dark);
+border-radius: 12px;
+padding: 10px 4px;
+}
+
+.time-val {
+font-size: 22px;
+font-weight: 700;
+display: block;
+}
+
+.time-unit {
+font-size: 11px;
+color: #5c4033;
+}
+
+.sub-caption {
+font-size: 13px;
+color: #e4f3ea;
+margin-top: 12px;
+}
+
+.milestones {
+margin-top: 30px;
+}
+
+.milestones h3 {
+text-align: center;
+color: #fff;
+font-size: 22px;
+margin-bottom: 16px;
+}
+
+.milestone-item {
+background: var(--paper-bg);
+border-radius: 16px;
+padding: 14px 16px;
+margin-bottom: 12px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.milestone-item .title {
+font-size: 14px;
+font-weight: 700;
+}
+
+.milestone-item .date {
+font-size: 12px;
+color: var(--crimson);
+margin-top: 4px;
+}
+
+/* بطاقات الهدايا المعلقة */
+.tags-section {
+margin-top: 32px;
+text-align: center;
+}
+
+.tags-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 12px;
+margin-top: 14px;
+}
+
+.tags-grid.two-col {
+grid-template-columns: repeat(2, 1fr);
+max-width: 260px;
+margin: 14px auto 0;
+}
+
+.gift-tag {
+background: linear-gradient(180deg, #d89b62 0%, #b57740 100%);
+color: #2b180b;
+border-radius: 12px;
+padding: 20px 8px 14px;
+font-size: 12.5px;
+font-weight: 700;
+position: relative;
+box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+min-height: 105px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.gift-tag::before {
+content: "";
+position: absolute;
+top: 7px;
+left: 50%;
+transform: translateX(-50%);
+width: 9px;
+height: 9px;
+background: #fff5e4;
+border-radius: 50%;
+box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.footer-handle {
+margin-top: 34px;
+text-align: center;
+color: rgba(255, 255, 255, 0.7);
+font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="snow-layer" id="snowLayer"></div>
+
+<div class="phone-frame">
+<!-- شريط الزينة العلوي -->
+<div class="top-garland">
+<span>🎄</span><span>🔔</span><span>⛄</span><span>🎁</span><span>🏡</span><span>🎄</span>
+</div>
+
+<!-- زر الموسيقى -->
+<button class="music-fab" id="musicBtn" onclick="toggleMusic()" title="تشغيل / إيقاف الموسيقى">
+<div class="eq-bars">
+<span></span><span></span><span></span><span></span>
+</div>
+<span style="font-size: 14px;">❄️</span>
+</button>
+
+<!-- 1) شاشة القفل -->
+<section class="screen active" id="lockScreen">
+<div class="snow-cap"></div>
+<div class="cream-card lock-card">
+<div class="year-badge">2027</div>
+<div class="heart-badge">❤️</div>
+<div class="script-title">happy new year</div>
+<div class="sub-arabic">كل اللي بينا السنة دي هنا</div>
+
+<input
+type="password"
+inputmode="numeric"
+class="pass-input"
+id="passInput"
+placeholder="••••••••"
+maxlength="8"
+onkeydown="if(event.key==='Enter') unlockApp()"
+/>
+<button class="btn-crimson" onclick="unlockApp()">🔓 Unlock</button>
+<div class="error-msg" id="errorMsg"></div>
+</div>
+</section>
+
+<!-- 2) شاشة الرسالة -->
+<section class="screen" id="letterScreen">
+<div class="snow-cap"></div>
+<div class="cream-card">
+<div class="script-title" style="text-align: center;">my fav person</div>
+<div class="letter-text">
+<p>سنة جديدة بتبدأ وبجد عايز أقولك إن أنا مبسوط إننا سوا وبوجودك ديماً، ونفضل نعيش مع بعض تفاصيل كتير حلوة ونعمل ذكريات أحلى من كل اللي فات. ❤️</p>
+<p>يمكن مش عارف السنة دي مخبيالنا إيه بس عارف إني عايز أعيشها معاكي، وأكون سبب ديماً في ضحكتك، وأفضل دايماً معاكي كل سنة وإنتِ أحلى حاجة حصلتلي وكل سنة وإنتِ أقرب شخص ليا.</p>
+<p>يا رب تكون سنة حلوة وتحققي كل اللي نفسك فيه ونكون فيها سوا وأقرب لبعض من أي وقت فات.</p>
+<p>بحبك أوي ويا رب كل السنين الجاية نبدأها ديماً وإحنا سوا. ❤️</p>
+</div>
+<div class="next-btn-wrap">
+<button class="btn-next" onclick="goToScreen('treeScreen')">next &gt;</button>
+</div>
+</div>
+</section>
+
+<!-- 3) شاشة الشجرة والذكريات والعداد -->
+<section class="screen" id="treeScreen">
+<div class="section-header">
+<h2>أول شجرة لينا سوا</h2>
+<p>كل زينة فيهم جواها يوم بينا مش هننساه</p>
+</div>
+
+<div class="tree-stage" id="treeStage">
+<div class="santa-hat">🎅</div>
+<div class="tree-layer tree-top"></div>
+<div class="tree-layer tree-mid"></div>
+<div class="tree-layer tree-bot"></div>
+<div class="tree-pot"></div>
+</div>
+
+<div class="gift-box">
+<div class="gift-ribbon-h"></div>
+<div class="ornaments-row" id="ornamentsRow"></div>
+</div>
+
+<!-- بطاقات الذكريات -->
+<div class="album-list" id="albumList"></div>
+
+<!-- عداد الوقت -->
+<div class="counter-box">
+<h3>بقالنا سوا</h3>
+<div class="wooden-board">
+<div class="time-cell">
+<span class="time-val" id="daysVal">0</span>
+<span class="time-unit">يوم</span>
+</div>
+<div class="time-cell">
+<span class="time-val" id="hoursVal">0</span>
+<span class="time-unit">ساعة</span>
+</div>
+<div class="time-cell">
+<span class="time-val" id="minsVal">0</span>
+<span class="time-unit">دقيقة</span>
+</div>
+<div class="time-cell">
+<span class="time-val" id="secsVal">0</span>
+<span class="time-unit">ثانية</span>
+</div>
+</div>
+<p class="sub-caption">من 5/10/2026 وكل ثانية بتعدي بتربطنا أكتر إننا سوا</p>
+</div>
+
+<!-- خانة ذكرياتنا بالصور -->
+<div class="our-memories-section">
+<h3>ذكرياتنا</h3>
+<div class="memories-photos-list" id="memoriesPhotosList"></div>
+</div>
+
+<!-- تواريخ مش هننساها -->
+<div class="milestones">
+<h3>تواريخ مش هننساها</h3>
+<div class="milestone-item">
+<div>
+<div class="title">بداية حكايتنا</div>
+<div class="date">٥ أكتوبر ٢٠٢٦</div>
+</div>
+<span>❤️</span>
+</div>
+<div class="milestone-item">
+<div>
+<div class="title">أول شات ما بينا</div>
+<div class="date">٣ أغسطس ٢٠٢٦</div>
+</div>
+<span>❄️</span>
+</div>
+<div class="milestone-item">
+<div>
+<div class="title">أول صورة اتصورناها</div>
+<div class="date">٤ سبتمبر ٢٠٢٦</div>
+</div>
+<span>❄️</span>
+</div>
+</div>
+
+<!-- بطاقات الهدايا المعلقة -->
+<div class="tags-section">
+<div class="tags-grid">
+<div class="gift-tag">بحبك</div>
+<div class="gift-tag">مبسوط بوجودك وإنتِ سوا</div>
+<div class="gift-tag">يا رب كل السنين سوا ⭐</div>
+</div>
+<div class="tags-grid two-col">
+<div class="gift-tag">merry<br>christmas</div>
+<div class="gift-tag">love you all!</div>
+</div>
+</div>
+
+<div class="footer-handle">story<br>lovelyy.721</div>
+</section>
+</div>
+
+<!-- نافذة عرض ذكرى الزينة -->
+<div class="modal-backdrop" id="memoryModal" onclick="if(event.target===this) closeModal()">
+<div class="polaroid-modal">
+<div class="modal-icon" id="modalIcon">✨</div>
+<div class="polaroid-caption" id="modalCap"></div>
+<button class="btn-crimson" onclick="closeModal()">إغلاق</button>
+</div>
+</div>
+
+<script>
+const CORRECT_PASS = "5102026";
+const START_DATE = new Date("2026-10-05T00:00:00"); // 5/10/2026
+
+const MEMORIES = [
+{
+icon: "🎄",
+caption: "أول شجرة لينا سوا وبداية سنة جديدة أحلى مع بعض",
+pos: { top: "58px", left: "104px" }
+},
+{
+icon: "✨",
+caption: "انتي ليا انا ومش هسيبك ابدا",
+pos: { top: "105px", left: "136px" }
+},
+{
+icon: "🌹",
+caption: "حبي ليكي عمره ما هيقل",
+pos: { top: "115px", left: "74px" }
+},
+{
+icon: "💫",
+caption: "أول صورة اتصورناها",
+pos: { top: "162px", left: "152px" }
+}
+];
+
+const MEMORY_CARDS = [
+{
+emoji: "🎄",
+cap: "أول شجرة لينا سوا وبداية سنة جديدة أحلى مع بعض"
+},
+{
+emoji: "❤️",
+cap: "أحلى أيامنا سوا"
+},
+{
+emoji: "🌹",
+cap: "حبي ليكي عمره ما هيقل"
+},
+{
+emoji: "✨",
+cap: "انتي ليا انا ومش هسيبك ابدا"
+},
+{
+emoji: "🎆",
+cap: "وكل سنة وإنتِ معايا"
+}
+];
+
+// صور خانة ذكرياتنا - غيّر src لكل صورة بمسار أو رابط صورتك
+const OUR_MEMORIES_PHOTOS = [
+{
+src: "BAB.jpg",
+alt: "ذكرى 1",
+cap: "12/12/2026",
+objectPosition: "center 20%"
+},
+{
+src: "BMW.jpg",
+alt: "ذكرى 2",
+cap: "11/12/2026",
+objectPosition: "center 18%"
+},
+{
+src: "AMC.jpg",
+alt: "ذكرى 3",
+cap: "5/9/2026",
+objectPosition: "center 35%"
+},
+{
+src: "MTE.jpg",
+alt: "ذكرى 4",
+cap: "4/9/2026",
+objectPosition: "center 12%"
+}
+];
+
+const snowLayer = document.getElementById("snowLayer");
+for (let i = 0; i < 28; i++) {
+const flake = document.createElement("div");
+flake.className = "snowflake";
+flake.textContent = i % 2 === 0 ? "❄" : "•";
+flake.style.left = Math.random() * 100 + "%";
+flake.style.fontSize = (10 + Math.random() * 12) + "px";
+flake.style.animationDuration = (6 + Math.random() * 8) + "s";
+flake.style.animationDelay = (-Math.random() * 10) + "s";
+snowLayer.appendChild(flake);
+}
+
+function goToScreen(id) {
+document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function unlockApp() {
+const val = document.getElementById("passInput").value.trim();
+const err = document.getElementById("errorMsg");
+if (val === CORRECT_PASS) {
+err.textContent = "";
+goToScreen("letterScreen");
+} else {
+err.textContent = "الرقم السري غير صحيح، جرب مرة تانية ❤️";
+}
+}
+
+const ornamentsRow = document.getElementById("ornamentsRow");
+const treeStage = document.getElementById("treeStage");
+
+MEMORIES.forEach((item, idx) => {
+const btn = document.createElement("div");
+btn.className = "ornament-item";
+btn.id = "orn-btn-" + idx;
+btn.textContent = item.icon;
+btn.onclick = () => placeOrnament(idx);
+ornamentsRow.appendChild(btn);
+});
+
+function placeOrnament(idx) {
+const item = MEMORIES[idx];
+const btn = document.getElementById("orn-btn-" + idx);
+let placed = document.getElementById("placed-" + idx);
+
+if (!placed) {
+placed = document.createElement("div");
+placed.className = "placed-ornament";
+placed.id = "placed-" + idx;
+placed.style.top = item.pos.top;
+placed.style.left = item.pos.left;
+placed.textContent = item.icon;
+placed.onclick = (e) => {
+e.stopPropagation();
+openModal(item.icon, item.caption);
+};
+treeStage.appendChild(placed);
+btn.classList.add("used");
+}
+
+openModal(item.icon, item.caption);
+}
+
+function openModal(icon, caption) {
+document.getElementById("modalIcon").textContent = icon;
+document.getElementById("modalCap").textContent = caption;
+document.getElementById("memoryModal").classList.add("open");
+}
+
+function closeModal() {
+document.getElementById("memoryModal").classList.remove("open");
+}
+
+const albumList = document.getElementById("albumList");
+MEMORY_CARDS.forEach(p => {
+const card = document.createElement("div");
+card.className = "polaroid-card";
+card.innerHTML = `
+<div class="card-emoji">${p.emoji}</div>
+<div class="cap">${p.cap}</div>
+`;
+albumList.appendChild(card);
+});
+
+const memoriesPhotosList = document.getElementById("memoriesPhotosList");
+OUR_MEMORIES_PHOTOS.forEach(item => {
+const photoCard = document.createElement("div");
+photoCard.className = "memory-photo-card";
+photoCard.innerHTML = `
+<img src="${item.src}" alt="${item.alt}" style="object-position: ${item.objectPosition || 'center 20%'};" />
+<div class="photo-cap">${item.cap}</div>
+`;
+memoriesPhotosList.appendChild(photoCard);
+});
+
+function updateCounter() {
+const now = new Date();
+let diff = Math.max(0, Math.floor((now - START_DATE) / 1000));
+const days = Math.floor(diff / 86400);
+diff %= 86400;
+const hours = Math.floor(diff / 3600);
+diff %= 3600;
+const mins = Math.floor(diff / 60);
+const secs = diff % 60;
+
+document.getElementById("daysVal").textContent = days;
+document.getElementById("hoursVal").textContent = hours;
+document.getElementById("minsVal").textContent = mins;
+document.getElementById("secsVal").textContent = secs;
+}
+updateCounter();
+setInterval(updateCounter, 1000);
+
+let isPlaying = false;
+function toggleMusic() {
+isPlaying = !isPlaying;
+document.getElementById("musicBtn").classList.toggle("playing", isPlaying);
+}
+</script>
+</body>
+</html>
